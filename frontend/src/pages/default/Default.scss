@@ -1,0 +1,157 @@
+@use "sass:color";
+
+// --- Variables (Matching your theme) ---
+$primary: #4f46e5; // Indigo
+$primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+$text-main: #0f172a;
+$text-secondary: #64748b;
+$border-light: rgba(0, 0, 0, 0.08);
+$bg-glass: rgba(255, 255, 255, 0.85);
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: $bg-glass;
+  backdrop-filter: blur(12px); // Frosted glass effect
+  border-bottom: 1px solid $border-light;
+  font-family: 'Inter', sans-serif;
+
+  .header-container {
+    max-width: 1400px; // Limits width on huge screens
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  // --- Brand Logo ---
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: $primary-gradient;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: $text-main;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  // --- Right Side Actions ---
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    // Notification Icon
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: $text-secondary;
+      position: relative;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        background: rgba(0,0,0,0.05);
+        color: $primary;
+      }
+
+      .badge-dot {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 8px;
+        height: 8px;
+        background: #ef4444; // Red notification
+        border: 2px solid white;
+        border-radius: 50%;
+      }
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: $border-light;
+    }
+
+    // User Menu
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        background: #e2e8f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $text-secondary;
+      }
+
+      .btn-logout {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        border: 1px solid $border-light;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: $text-main;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #f8fafc;
+          border-color: #cbd5e1;
+          color: #ef4444; // Red on hover
+        }
+      }
+    }
+  }
+}
+
+// Mobile Adjustments
+@media (max-width: 768px) {
+  .app-header .header-container {
+    padding: 0.75rem 1rem;
+    
+    .brand-logo .brand-name {
+      display: none; // Hide text on very small screens if needed
+    }
+    
+    .btn-logout span {
+      display: none; // Hide "Sign Out" text on mobile
+    }
+  }
+}

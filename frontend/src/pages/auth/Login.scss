@@ -1,0 +1,248 @@
+@use "sass:color";
+
+// --- Design System ---
+$primary: #4f46e5;
+$primary-dark: #4338ca;
+$primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+$text-main: #0f172a;
+$text-secondary: #64748b;
+$bg-input: #f8fafc;
+$border-input: #e2e8f0;
+
+.login-container {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+
+  // --- 1. Animated Background Mesh ---
+  .bg-mesh {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: float 20s infinite alternate;
+    }
+    
+    .blob-1 {
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: #c7d2fe; // Indigo 200
+    }
+    
+    .blob-2 {
+      bottom: -10%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: #e9d5ff; // Purple 200
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      top: 40%;
+      left: 40%;
+      width: 40vw;
+      height: 40vw;
+      background: #bae6fd; // Sky 200
+      opacity: 0.4;
+      animation-delay: -10s;
+    }
+  }
+
+  // --- 2. Login Card ---
+  .login-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+      0 8px 10px -6px rgba(0, 0, 0, 0.05);
+
+    // Header
+    .card-header {
+      margin-bottom: 2rem;
+
+      .brand-logo {
+        display: flex;
+        justify-content: center;
+        
+        .logo-icon {
+          width: 56px;
+          height: 56px;
+          background: $primary-gradient;
+          border-radius: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+          transform: rotate(-5deg);
+        }
+      }
+
+      h3 {
+        color: $text-main;
+        font-size: 1.5rem;
+        letter-spacing: -0.5px;
+      }
+      
+      p {
+        font-size: 0.95rem;
+      }
+    }
+
+    // Form
+    form {
+      .form-group {
+        .form-label {
+          display: block;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: $text-main;
+          margin-bottom: 0.5rem;
+        }
+
+        .input-group-custom {
+          position: relative;
+          display: flex;
+          align-items: center;
+
+          .input-icon {
+            position: absolute;
+            left: 1rem;
+            color: $text-secondary;
+            pointer-events: none;
+            transition: color 0.2s;
+          }
+
+          input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem; // Space for icon
+            background: $bg-input;
+            border: 1px solid $border-input;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: $text-main;
+            transition: all 0.2s ease;
+            outline: none;
+
+            &::placeholder {
+              color: #94a3b8;
+            }
+
+            &:focus {
+              background: white;
+              border-color: $primary;
+              box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            }
+          }
+          
+          &:focus-within .input-icon {
+            color: $primary;
+          }
+        }
+      }
+
+      // Button
+      .btn-login {
+        background: $text-main; // Dark theme button for contrast
+        color: white;
+        border: none;
+        padding: 0.875rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-top: 1rem;
+
+        &:hover {
+          background: $primary;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+          
+          .arrow-icon {
+            transform: translateX(3px);
+          }
+        }
+
+        &:disabled {
+          background: $text-secondary;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .arrow-icon {
+          transition: transform 0.2s;
+        }
+
+        .spinner {
+          animation: spin 1s linear infinite;
+        }
+      }
+
+      // Footer
+      .footer-text {
+        font-size: 0.9rem;
+        
+        .link-primary {
+          color: $primary;
+          text-decoration: none;
+          
+          &:hover {
+            text-decoration: underline;
+            color: $primary-dark;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Keyframes
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Mobile
+@media (max-width: 480px) {
+  .login-container {
+    padding: 1rem;
+    
+    .login-card {
+      padding: 2rem 1.5rem;
+    }
+  }
+}
